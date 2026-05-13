@@ -1,0 +1,45 @@
+import scala.io.StdIn.{readLine, readDouble}
+
+object ContinuousShapeCalculator {
+
+  def main(args: Array[String]): Unit = {
+    var keepRunning = true
+
+    while (keepRunning) {
+      println("\n--- Area Calculator Menu ---")
+      println("1. Circle")
+      println("2. Square")
+      println("3. Rectangle")
+      println("4. Exit")
+      print("Choose an option (1-4): ")
+
+      val choice1 = readLine()
+
+      choice1 match {
+        case "1" =>
+          print("Enter radius: ")
+          val r = readDouble()
+          println(f"The area of the circle is: ${3.14 * r * r}%.2f")
+
+        case "2" =>
+          print("Enter side length: ")
+          val s = readDouble()
+          println(s"The area of the square is: ${s * s}")
+
+        case "3" =>
+          print("Enter width: ")
+          val w = readDouble()
+          print("Enter height: ")
+          val h = readDouble()
+          println(s"The area of the rectangle is: ${w * h}")
+
+        case "4" =>
+          println("Exiting the program. Goodbye!")
+          keepRunning = false // Terminates the while loop
+
+        case _ =>
+          println("Invalid choice. Please try again.")
+      }
+    }
+  }
+}
